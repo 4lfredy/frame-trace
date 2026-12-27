@@ -1,0 +1,81 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore FRAME-TRACE.slnx
+
+      - name: Build
+        run: dotnet build FRAME-TRACE.slnx -c Release --no-restore
+
+      - name: Test
+        run: dotnet test FRAME-TRACE.slnx -c Release --no-build --logger "trx;LogFileName=test-results.trx"
+
+      - name: Publish self-contained
+        run: >
+          dotnet publish src/FrameTrace.App/FrameTrace.App.csproj -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none -o dist
+
+      - name: Self-test
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'selftest'
+          New-Item -ItemType Directory -Path $out | Out-Null
+          & .\dist\FrameTrace.exe --selftest $out | Out-Null
+          $json = Get-Content (Join-Path $out 'selftest.json') -Raw | ConvertFrom-Json
+          Write-Host "Self-test: $($json.passed)/$($json.total) passed, $($json.failed) failed"
+          if ($json.failed -ne 0) { exit 1 }
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: FrameTrace-win-x64
+          path: dist/
+
+  installer:
+    needs: build-test
+    runs-on: windows-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish self-contained
+        run: >
+          dotnet publish src/FrameTrace.App/FrameTrace.App.csproj -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none -o dist
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Compile installer
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\FrameTrace.iss'
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: FrameTrace-Setup
+          path: installer/Output/*.exe

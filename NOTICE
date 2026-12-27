@@ -1,0 +1,47 @@
+FRAME TRACE — Third-party notices
+=================================
+
+FRAME TRACE is licensed under the MIT License (see LICENSE). It uses the following
+third-party components. Their licenses apply to those components.
+
+1. PresentMon (bundled binary: tools/PresentMon/PresentMon.exe, version 2.6.1)
+   Copyright (c) Intel Corporation
+   License: MIT
+   Source: https://github.com/GameTechDev/PresentMon
+   The PresentMon executable is redistributed unmodified as a companion console tool.
+
+2. LibreHardwareMonitorLib (NuGet package, version 0.9.6)
+   Copyright (c) LibreHardwareMonitor contributors
+   License: Mozilla Public License 2.0 (MPL-2.0)
+   Source: https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
+   Used as an unmodified library reference for hardware sensor access.
+
+3. Microsoft.Data.Sqlite (NuGet package, version 10.0.16)
+   Copyright (c) .NET Foundation and Contributors
+   License: MIT
+   Source: https://github.com/dotnet/efcore
+
+4. SQLite (embedded via SQLitePCLRaw bundle)
+   Public Domain
+   Source: https://www.sqlite.org/copyright.html
+
+5. Microsoft.Extensions.Hosting (NuGet package, version 10.0.16)
+   Copyright (c) .NET Foundation and Contributors
+   License: MIT
+   Source: https://github.com/dotnet/runtime
+
+6. Vazirmatn font (embedded in the application)
+   Copyright (c) Saber Rastikerdar
+   License: SIL Open Font License 1.1 (OFL-1.1)
+   Source: https://github.com/rastikerdar/vazirmatn
+
+7. xUnit, Microsoft.NET.Test.Sdk, coverlet.collector (test projects only)
+   Licenses: Apache-2.0 (xUnit), MIT (Microsoft.NET.Test.Sdk, coverlet.collector)
+
+8. Inno Setup (installer compiler, build-time only)
+   Copyright (c) Jordan Russell and contributors
+   License: Inno Setup License (free to use, including commercial use)
+   Source: https://jrsoftware.org/isinfo.php
+
+The .NET runtime is distributed under the MIT License (Copyright (c) .NET Foundation
+and Contributors). Self-contained builds include the .NET runtime.

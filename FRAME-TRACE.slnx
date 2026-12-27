@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FrameTrace.AI/FrameTrace.AI.csproj" />
+    <Project Path="src/FrameTrace.App/FrameTrace.App.csproj" />
+    <Project Path="src/FrameTrace.Core/FrameTrace.Core.csproj" />
+    <Project Path="src/FrameTrace.Domain/FrameTrace.Domain.csproj" />
+    <Project Path="src/FrameTrace.Hardware/FrameTrace.Hardware.csproj" />
+    <Project Path="src/FrameTrace.Network/FrameTrace.Network.csproj" />
+    <Project Path="src/FrameTrace.Persistence/FrameTrace.Persistence.csproj" />
+    <Project Path="src/FrameTrace.PresentMon/FrameTrace.PresentMon.csproj" />
+    <Project Path="src/FrameTrace.Reporting/FrameTrace.Reporting.csproj" />
+    <Project Path="src/FrameTrace.Telemetry/FrameTrace.Telemetry.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FrameTrace.Core.Tests/FrameTrace.Core.Tests.csproj" />
+    <Project Path="tests/FrameTrace.Diagnostics.Tests/FrameTrace.Diagnostics.Tests.csproj" />
+    <Project Path="tests/FrameTrace.Integration.Tests/FrameTrace.Integration.Tests.csproj" />
+    <Project Path="tests/FrameTrace.Telemetry.Tests/FrameTrace.Telemetry.Tests.csproj" />
+  </Folder>
+</Solution>

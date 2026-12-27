@@ -1,0 +1,48 @@
+<Application x:Class="FrameTrace.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:infra="clr-namespace:FrameTrace.App.Infrastructure"
+             xmlns:vm="clr-namespace:FrameTrace.App.ViewModels"
+             xmlns:views="clr-namespace:FrameTrace.App.Views">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <infra:BoolToVisibilityConverter x:Key="BoolVis"/>
+            <infra:BoolToVisibilityConverter x:Key="BoolVisInv" Invert="True"/>
+            <infra:NullToVisibilityConverter x:Key="NullVis"/>
+            <infra:NullToVisibilityConverter x:Key="NullVisInv" Invert="True"/>
+            <infra:StringNotEmptyToVisibilityConverter x:Key="StrVis"/>
+            <infra:StringNotEmptyToVisibilityConverter x:Key="StrVisInv" Invert="True"/>
+            <infra:LevelToBrushConverter x:Key="SevBrush"/>
+            <infra:LevelToBrushConverter x:Key="StatusBrush" IsStatus="True"/>
+            <infra:EnumEqualsConverter x:Key="Eq"/>
+            <infra:BoolToBrushConverter x:Key="BoolBrush"/>
+            <infra:LtrIsolateConverter x:Key="Ltr"/>
+
+            <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+                <views:DashboardView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:LiveMonitorViewModel}">
+                <views:LiveMonitorView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:GameAnalyzerViewModel}">
+                <views:GameAnalyzerView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AiDiagnosisViewModel}">
+                <views:AiDiagnosisView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+                <views:HistoryView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SystemInfoViewModel}">
+                <views:SystemInfoView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+                <views:SettingsView/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

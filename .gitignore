@@ -1,0 +1,32 @@
+# Build output
+bin/
+obj/
+dist/
+publish/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# Installer output
+installer/Output/
+installer/*.exe
+
+# Test results
+TestResults/
+*.trx
+coverage*.xml
+coverage*.json
+
+# Local data
+*.db
+*.db-shm
+*.db-wal
+selftest-data/
+selftest.json
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini

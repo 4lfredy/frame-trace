@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>FrameTrace</AssemblyName>
+    <RootNamespace>FrameTrace.App</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>FRAME TRACE</Product>
+    <Company>FRAME TRACE</Company>
+    <Description>Intelligent PC performance diagnostic and gaming stability analysis</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FrameTrace.AI\FrameTrace.AI.csproj" />
+    <ProjectReference Include="..\FrameTrace.Core\FrameTrace.Core.csproj" />
+    <ProjectReference Include="..\FrameTrace.Domain\FrameTrace.Domain.csproj" />
+    <ProjectReference Include="..\FrameTrace.Hardware\FrameTrace.Hardware.csproj" />
+    <ProjectReference Include="..\FrameTrace.Network\FrameTrace.Network.csproj" />
+    <ProjectReference Include="..\FrameTrace.Persistence\FrameTrace.Persistence.csproj" />
+    <ProjectReference Include="..\FrameTrace.PresentMon\FrameTrace.PresentMon.csproj" />
+    <ProjectReference Include="..\FrameTrace.Reporting\FrameTrace.Reporting.csproj" />
+    <ProjectReference Include="..\FrameTrace.Telemetry\FrameTrace.Telemetry.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Content Include="Assets\app.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tools\PresentMon\PresentMon.exe" Condition="Exists('tools\PresentMon\PresentMon.exe')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <Link>tools\PresentMon\PresentMon.exe</Link>
+    </Content>
+  </ItemGroup>
+
+</Project>

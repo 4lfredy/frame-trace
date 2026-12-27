@@ -1,0 +1,124 @@
+<UserControl x:Class="FrameTrace.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:FrameTrace.App.Localization">
+    <StackPanel>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- left column -->
+            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [Set.General], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [Set.Language], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,5"/>
+                        <ComboBox Style="{StaticResource Combo}" ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}" DisplayMemberPath="Label"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [Set.Sampling], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [Set.SampleInterval], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,5"/>
+                        <TextBox Style="{StaticResource Input}" Text="{Binding SampleInterval, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [Set.DefaultDuration], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,5"/>
+                        <TextBox Style="{StaticResource Input}" Text="{Binding DefaultDuration, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [Set.Thresholds], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [Set.StutterRatio], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,5"/>
+                        <TextBox Style="{StaticResource Input}" Text="{Binding StutterRatio, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [Set.MinSpike], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,5"/>
+                        <TextBox Style="{StaticResource Input}" Text="{Binding MinSpike, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [Set.SlowRatio], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,5"/>
+                        <TextBox Style="{StaticResource Input}" Text="{Binding SlowRatio, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [Set.LongFreeze], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,5"/>
+                        <TextBox Style="{StaticResource Input}" Text="{Binding LongFreeze, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- right column -->
+            <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [Set.PresentMon], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [Set.PresentMonPath], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,5"/>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Style="{StaticResource Input}" Text="{Binding PresentMonPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0"/>
+                            <Button Grid.Column="1" Style="{StaticResource Btn}" Content="{Binding [Set.Browse], Source={x:Static loc:Loc.Instance}}" Command="{Binding BrowsePresentMonCommand}"/>
+                        </Grid>
+                        <TextBlock Text="{Binding [Set.PresentMonAuto], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Dim}" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <CheckBox Style="{StaticResource Check}" Content="{Binding [Set.KeepCsv], Source={x:Static loc:Loc.Instance}}" IsChecked="{Binding KeepRawCsv}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [Set.Network], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [Set.NetworkEndpoint], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,5"/>
+                        <TextBox Style="{StaticResource Input}" Text="{Binding NetworkEndpoint, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [Set.PingCount], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,5"/>
+                        <TextBox Style="{StaticResource Input}" Text="{Binding PingCount, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [Set.Ai], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+                        <CheckBox Style="{StaticResource Check}" Content="{Binding [Set.AiEnabled], Source={x:Static loc:Loc.Instance}}" IsChecked="{Binding AiEnabled}" Margin="0,0,0,8"/>
+                        <CheckBox Style="{StaticResource Check}" Content="{Binding [Set.AiConsent], Source={x:Static loc:Loc.Instance}}" IsChecked="{Binding AiConsent}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [Set.AiBaseUrl], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,5"/>
+                        <TextBox Style="{StaticResource Input}" Text="{Binding AiBaseUrl, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [Set.AiModel], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,5"/>
+                        <TextBox Style="{StaticResource Input}" Text="{Binding AiModel, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [Set.ApiKey], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,5"/>
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Style="{StaticResource Input}" Text="{Binding ApiKeyInput, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0"
+                                     ToolTip="{Binding [Set.ApiKeyPlaceholder], Source={x:Static loc:Loc.Instance}}"/>
+                            <Button Grid.Column="1" Style="{StaticResource Btn}" Content="{Binding [Set.SaveKey], Source={x:Static loc:Loc.Instance}}" Command="{Binding SaveKeyCommand}" Margin="0,0,6,0"/>
+                            <Button Grid.Column="2" Style="{StaticResource BtnDanger}" Content="{Binding [Set.ClearKey], Source={x:Static loc:Loc.Instance}}" Command="{Binding ClearKeyCommand}"/>
+                        </Grid>
+                        <TextBlock Text="{Binding KeyStatus}" Style="{StaticResource Dim}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [Set.Data], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource Btn}" Content="{Binding [Set.OpenDataFolder], Source={x:Static loc:Loc.Instance}}" Command="{Binding OpenDataFolderCommand}" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource BtnDanger}" Content="{Binding [Set.DeleteAll], Source={x:Static loc:Loc.Instance}}" Command="{Binding DeleteAllDataCommand}"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding [Set.AboutText], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Dim}" Margin="0,12,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Style="{StaticResource BtnPrimary}" Content="{Binding [Set.Save], Source={x:Static loc:Loc.Instance}}" Command="{Binding SaveCommand}" Margin="0,0,8,0"/>
+                    <Button Style="{StaticResource Btn}" Content="{Binding [Set.Reset], Source={x:Static loc:Loc.Instance}}" Command="{Binding ResetCommand}"/>
+                </StackPanel>
+                <TextBlock Text="{Binding StatusText}" FontWeight="SemiBold" Foreground="{StaticResource LimeBrush}" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

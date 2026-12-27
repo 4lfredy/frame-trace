@@ -1,0 +1,177 @@
+<UserControl x:Class="FrameTrace.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:FrameTrace.App.Localization"
+             xmlns:controls="clr-namespace:FrameTrace.App.Controls">
+    <StackPanel>
+        <!-- live cards -->
+        <TextBlock Text="{Binding [Dash.LiveCards], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+        <UniformGrid Columns="4" Margin="0,0,-10,0">
+            <Border Style="{StaticResource StatCard}">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.CpuUsage], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource StatLabel}" Margin="0"/>
+                    <TextBlock Text="{Binding CpuUsage, Converter={StaticResource Ltr}}" Style="{StaticResource StatValue}" Foreground="{StaticResource CyanBrush}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatCard}">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.CpuTemp], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource StatLabel}" Margin="0"/>
+                    <TextBlock Text="{Binding CpuTemp, Converter={StaticResource Ltr}}" Style="{StaticResource StatValue}" Foreground="{StaticResource AmberBrush}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatCard}">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.GpuUsage], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource StatLabel}" Margin="0"/>
+                    <TextBlock Text="{Binding GpuUsage, Converter={StaticResource Ltr}}" Style="{StaticResource StatValue}" Foreground="{StaticResource LimeBrush}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatCard}">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.GpuTemp], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource StatLabel}" Margin="0"/>
+                    <TextBlock Text="{Binding GpuTemp, Converter={StaticResource Ltr}}" Style="{StaticResource StatValue}" Foreground="{StaticResource AmberBrush}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatCard}">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.CpuFreq], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource StatLabel}" Margin="0"/>
+                    <TextBlock Text="{Binding CpuFreq, Converter={StaticResource Ltr}}" Style="{StaticResource StatValue}" FontSize="18"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatCard}">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.GpuFreq], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource StatLabel}" Margin="0"/>
+                    <TextBlock Text="{Binding GpuFreq, Converter={StaticResource Ltr}}" Style="{StaticResource StatValue}" FontSize="18"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatCard}">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.RamUsage], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource StatLabel}" Margin="0"/>
+                    <TextBlock Text="{Binding RamUsage, Converter={StaticResource Ltr}}" Style="{StaticResource StatValue}" FontSize="18" Foreground="{StaticResource VioletBrush}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatCard}">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.GpuMem], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource StatLabel}" Margin="0"/>
+                    <TextBlock Text="{Binding GpuMem, Converter={StaticResource Ltr}}" Style="{StaticResource StatValue}" FontSize="18"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- status + game + last session -->
+        <Grid Margin="0,4,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.Status], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Ellipse Width="10" Height="10" Fill="{Binding StatusLevel, Converter={StaticResource StatusBrush}}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock Text="{Binding StatusText}" FontSize="16" FontWeight="Bold" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding StatusHint}" Style="{StaticResource Dim}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="4,0,4,0">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.CurrentGame], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}"/>
+                    <TextBlock Text="{Binding CurrentGame, Converter={StaticResource Ltr}}" FontSize="15" FontWeight="SemiBold" Margin="0,6,0,0" TextTrimming="CharacterEllipsis"/>
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{Binding [Dash.CurrentFps], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Dim}"/>
+                            <TextBlock Text="{Binding CurrentFps, Converter={StaticResource Ltr}}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource LimeBrush}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{Binding [Dash.FrameTime], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Dim}"/>
+                            <TextBlock Text="{Binding FrameTime, Converter={StaticResource Ltr}}" FontSize="18" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource Card}" Margin="8,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.LastSession], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}"/>
+                    <TextBlock Text="{Binding LastSessionText, Converter={StaticResource Ltr}}" FontSize="13.5" FontWeight="SemiBold" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- live graphs -->
+        <TextBlock Text="{Binding [Dash.Graphs], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H2}" Margin="0,18,0,10"/>
+        <UniformGrid Columns="2" Margin="0,0,-12,0">
+            <Border Style="{StaticResource Card}" Margin="0,0,12,12">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.CpuUsage], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H3}" Margin="0,0,0,6"/>
+                    <controls:ChartControl Height="104" Values="{Binding CpuHistory}" Stroke="{StaticResource CyanBrush}" MinY="0" MaxY="100" Unit="%" Capacity="120"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,12,12">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.GpuUsage], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H3}" Margin="0,0,0,6"/>
+                    <controls:ChartControl Height="104" Values="{Binding GpuHistory}" Stroke="{StaticResource LimeBrush}" MinY="0" MaxY="100" Unit="%" Capacity="120"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,12,12">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.CpuTemp], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H3}" Margin="0,0,0,6"/>
+                    <controls:ChartControl Height="104" Values="{Binding CpuTempHistory}" Stroke="{StaticResource AmberBrush}" Unit="°C" Capacity="120"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,12,12">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.GpuTemp], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H3}" Margin="0,0,0,6"/>
+                    <controls:ChartControl Height="104" Values="{Binding GpuTempHistory}" Stroke="{StaticResource AmberBrush}" Unit="°C" Capacity="120"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,12,12">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Dash.RamUsage], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H3}" Margin="0,0,0,6"/>
+                    <controls:ChartControl Height="104" Values="{Binding RamHistory}" Stroke="{StaticResource VioletBrush}" MinY="0" MaxY="100" Unit="%" Capacity="120"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- system information -->
+        <TextBlock Text="{Binding [Dash.SystemInfo], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource H2}" Margin="0,8,0,10"/>
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Dash.Cpu], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,7"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding CpuName}" Margin="0,0,0,7" TextWrapping="Wrap"/>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Dash.Gpu], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,7"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding GpuName}" Margin="0,0,0,7" TextWrapping="Wrap"/>
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Dash.Ram], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,7"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding RamText}" Margin="0,0,0,7" TextWrapping="Wrap"/>
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding [Dash.Storage], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,7"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding StorageText}" Margin="0,0,0,7" TextWrapping="Wrap"/>
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="{Binding [Dash.Windows], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,7"/>
+                <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding WindowsText}" Margin="0,0,0,7" TextWrapping="Wrap"/>
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="{Binding [Dash.Display], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,7"/>
+                <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding DisplayText}" Margin="0,0,0,7" TextWrapping="Wrap"/>
+                <TextBlock Grid.Row="6" Grid.Column="0" Text="{Binding [Dash.Power], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" Margin="0,0,0,7"/>
+                <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding PowerProfile}" Margin="0,0,0,7" TextWrapping="Wrap"/>
+                <TextBlock Grid.Row="7" Grid.Column="0" Text="{Binding [Dash.Motherboard], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}"/>
+                <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding MotherboardText}" TextWrapping="Wrap"/>
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>
